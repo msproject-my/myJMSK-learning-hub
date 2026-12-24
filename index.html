@@ -1,0 +1,770 @@
+<!DOCTYPE html>
+<html lang="ms">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>EDUCATION HUB - Dashboard Koleksi Sites</title>
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Font Awesome 6.4.0 -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <!-- Google Fonts: Fredoka (Heading) & Nunito (Body) -->
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    body {
+      font-family: 'Nunito', sans-serif;
+      background-color: #FDFBF0;
+      background-image: radial-gradient(#e6dfc3 1px, transparent 1px);
+      background-size: 28px 28px;
+      color: #1E293B;
+    }
+    h1, h2, h3, .font-heading {
+      font-family: 'Fredoka', sans-serif;
+    }
+    .cartoon-card {
+      border: 2px solid #1E293B;
+      box-shadow: 0 4px 0 #1E293B;
+      transition: transform 0.15s ease, box-shadow 0.15s ease;
+    }
+    .cartoon-card:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 7px 0 #1E293B;
+    }
+    .cartoon-btn {
+      border: 2px solid #1E293B;
+      box-shadow: 0 2px 0 #1E293B;
+      transition: all 0.12s ease;
+    }
+    .cartoon-btn:hover {
+      filter: brightness(0.97);
+    }
+    .cartoon-btn:active {
+      transform: translateY(2px);
+      box-shadow: 0 0 0 #1E293B;
+    }
+    /* Halang pemilihan teks secara rawak untuk lindungi kandungan */
+    body {
+      -webkit-user-select: none;
+      -moz-user-select: none;
+      -ms-user-select: none;
+      user-select: none;
+    }
+    input, textarea, select {
+      -webkit-user-select: text;
+      -moz-user-select: text;
+      -ms-user-select: text;
+      user-select: text;
+    }
+  </style>
+</head>
+<body class="min-h-screen flex bg-[#FDFBF0]">
+
+  <!-- Latar Gelap Overlay untuk Side Menu di Telefon -->
+  <div id="sidebarOverlay" onclick="toggleSidebar(false)" class="hidden fixed inset-0 bg-slate-900/40 backdrop-blur-[2px] z-30 lg:hidden"></div>
+
+  <!-- Side Menu Eksklusif (Kiri) -->
+  <aside id="sidebar" class="fixed lg:sticky top-0 left-0 z-40 h-screen w-72 shrink-0 bg-[#1E293B] text-white flex flex-col justify-between p-5 border-r-4 border-[#0F172A] transform -translate-x-full lg:translate-x-0 transition-transform duration-300 ease-in-out">
+    <div class="flex flex-col gap-6 overflow-y-auto pr-1">
+      <!-- Jenama / Logo -->
+      <div class="flex items-center justify-between">
+        <div class="flex items-center gap-3">
+          <div class="w-11 h-11 rounded-2xl bg-gradient-to-br from-[#C9F0D3] via-[#FFF1B8] to-[#FFD6E0] border-2 border-white flex items-center justify-center text-[#1E293B] text-xl shadow-md">
+            <i class="fa-solid fa-graduation-cap"></i>
+          </div>
+          <div>
+            <h2 class="text-lg font-bold tracking-wide leading-tight text-white">EDUCATION HUB</h2>
+            <p class="text-[11px] font-bold text-[#C9F0D3] tracking-wider uppercase">Portal Eksklusif STEM</p>
+          </div>
+        </div>
+        <button onclick="toggleSidebar(false)" class="lg:hidden w-8 h-8 rounded-xl bg-white/10 hover:bg-white/20 flex items-center justify-center text-white">
+          <i class="fa-solid fa-xmark"></i>
+        </button>
+      </div>
+
+      <!-- Butang Tambah Site Utama -->
+      <button
+        onclick="openAddModal(); toggleSidebar(false);"
+        class="w-full py-3 px-4 rounded-2xl bg-[#C9F0D3] hover:bg-[#b5e7c2] text-[#1E293B] font-extrabold text-sm flex items-center justify-center gap-2 border-2 border-white shadow-[0_3px_0_#0F172A] active:translate-y-0.5 transition cursor-pointer"
+      >
+        <i class="fa-solid fa-circle-plus"></i>
+        <span>Tambah Site Baharu</span>
+      </button>
+
+      <!-- Menu Navigasi Kategori -->
+      <div>
+        <p class="text-[11px] font-extrabold uppercase tracking-widest text-slate-400 px-3 mb-2.5">Klasifikasi Menu</p>
+        <nav id="categoryTabs" class="flex flex-col gap-1.5"></nav>
+      </div>
+    </div>
+
+    <!-- Bahagian Bawah Side Menu -->
+    <div class="pt-4 mt-4 border-t border-white/10">
+      <div class="rounded-2xl bg-white/5 border border-white/10 p-3.5 mb-3">
+        <p class="text-[11px] font-bold text-slate-300 flex items-center gap-2">
+          <i class="fa-solid fa-shield-halved text-[#FFF1B8]"></i>
+          <span>Simpanan Automatik</span>
+        </p>
+        <p class="text-[11px] text-slate-400 mt-1 leading-relaxed">
+          Semua pautan disimpan terus pada pelayar anda.
+        </p>
+      </div>
+      <p class="text-[11px] font-bold text-center text-slate-400">
+        @2026 MOHD SAIFUL PAHRUDIN
+      </p>
+    </div>
+  </aside>
+
+  <!-- Kawasan Kandungan Utama (Kanan) -->
+  <div class="flex-1 flex flex-col min-w-0 min-h-screen">
+    <!-- Bar Atas Eksklusif (Sticky Topbar) -->
+    <header class="sticky top-0 z-20 bg-[#FDFBF0]/90 backdrop-blur-md border-b-2 border-[#1E293B]/10 px-4 sm:px-8 py-4">
+      <div class="max-w-6xl mx-auto flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
+        <div class="flex items-center gap-3">
+          <button
+            onclick="toggleSidebar(true)"
+            aria-label="Buka menu"
+            class="lg:hidden cartoon-btn w-10 h-10 rounded-xl bg-white flex items-center justify-center text-[#1E293B] shrink-0"
+          >
+            <i class="fa-solid fa-bars"></i>
+          </button>
+          <div>
+            <h1 id="pageTitle" class="text-xl sm:text-2xl font-bold text-[#1E293B] leading-tight">Semua Koleksi Sites</h1>
+            <p id="resultCount" class="text-xs font-bold text-slate-500">Memuatkan koleksi...</p>
+          </div>
+        </div>
+
+        <!-- Bar Carian -->
+        <div class="relative w-full sm:w-80">
+          <i class="fa-solid fa-magnifying-glass absolute left-4 top-1/2 -translate-y-1/2 text-slate-500 text-sm"></i>
+          <input
+            type="text"
+            id="searchInput"
+            placeholder="Cari tajuk, kategori atau pautan..."
+            oninput="filterCards()"
+            class="w-full pl-10 pr-9 py-2.5 rounded-2xl bg-white border-2 border-[#1E293B] text-sm font-bold shadow-[0_2px_0_#1E293B] focus:outline-none focus:ring-4 focus:ring-[#DCD6F7]"
+          >
+          <button
+            id="clearSearchBtn"
+            onclick="clearSearch()"
+            title="Padam carian"
+            class="hidden absolute right-3 top-1/2 -translate-y-1/2 text-slate-500 hover:text-slate-800"
+          >
+            <i class="fa-solid fa-xmark"></i>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <!-- Kandungan Tengah -->
+    <main class="flex-1 px-4 sm:px-8 py-6 max-w-6xl w-full mx-auto">
+      <!-- Ringkasan Statistik Kategori -->
+      <section id="statsGrid" class="grid grid-cols-2 lg:grid-cols-4 gap-3.5 sm:gap-4 mb-7"></section>
+
+      <!-- Grid Kad Koleksi Sites -->
+      <div id="cardsGrid" class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-5"></div>
+
+      <!-- Keadaan Kosong (Empty State) -->
+      <div id="emptyState" class="hidden text-center py-14 px-4 cartoon-card rounded-3xl bg-white">
+        <div class="w-16 h-16 rounded-2xl bg-[#FFF1B8] border-2 border-[#1E293B] text-[#1E293B] flex items-center justify-center mx-auto mb-4 text-2xl">
+          <i class="fa-regular fa-folder-open"></i>
+        </div>
+        <h3 class="text-lg font-bold text-[#1E293B] mb-1">Tiada pautan dijumpai</h3>
+        <p class="text-sm font-semibold text-slate-600 mb-5">Cuba kata kunci lain, pilih kategori "Semua", atau tambah site baharu.</p>
+        <button
+          onclick="resetFilters()"
+          class="cartoon-btn bg-[#C9F0D3] text-[#1E293B] px-5 py-2 rounded-xl text-sm font-bold inline-flex items-center gap-2"
+        >
+          <i class="fa-solid fa-rotate-left text-xs"></i>
+          <span>Set Semula Penapis</span>
+        </button>
+      </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="mt-auto py-4 px-4 text-center text-xs font-bold text-slate-600 border-t-2 border-[#1E293B]/10 bg-white/70">
+      EDUCATION HUB • Mudah Diakses • Cepat Dikongsi • Interaktif
+      <div class="mt-1 text-slate-500 font-extrabold">@2026 MOHD SAIFUL PAHRUDIN</div>
+    </footer>
+  </div>
+
+  <!-- Modal Papar & Salin Link -->
+  <div id="shareModal" class="hidden fixed inset-0 bg-slate-900/50 backdrop-blur-sm z-50 flex items-center justify-center p-4">
+    <div class="cartoon-card bg-[#FDFBF0] rounded-3xl w-full max-w-md p-6 relative">
+      <button onclick="closeShareModal()" class="absolute top-4 right-4 w-8 h-8 rounded-full bg-white border-2 border-[#2D3748] flex items-center justify-center text-sm font-bold hover:bg-[#FFD6E0]">
+        <i class="fa-solid fa-xmark"></i>
+      </button>
+      <div class="flex items-center gap-3 mb-4 pr-8">
+        <div class="w-11 h-11 rounded-2xl bg-[#DCD6F7] border-2 border-[#2D3748] flex items-center justify-center text-lg">
+          <i class="fa-solid fa-link"></i>
+        </div>
+        <div>
+          <span id="shareModalCat" class="text-[11px] font-extrabold uppercase tracking-wider text-slate-500"></span>
+          <h3 id="shareModalTitle" class="text-lg font-bold leading-tight text-[#2D3748]"></h3>
+        </div>
+      </div>
+
+      <label for="shareLinkInput" class="block text-xs font-extrabold text-slate-700 mb-1.5">Pautan (Link) Site untuk Dikongsi:</label>
+      <div class="flex items-center gap-2 mb-4">
+        <input
+          type="text"
+          id="shareLinkInput"
+          readonly
+          onclick="this.select()"
+          class="flex-1 px-3.5 py-2.5 rounded-xl bg-white border-2 border-[#2D3748] text-sm font-bold text-slate-700 focus:outline-none focus:ring-4 focus:ring-[#C9F0D3]"
+        >
+        <button
+          onclick="copyFromModal()"
+          class="cartoon-btn bg-[#C9F0D3] text-[#2D3748] px-4 py-2.5 rounded-xl text-sm font-bold flex items-center gap-1.5 shrink-0 cursor-pointer"
+        >
+          <i class="fa-regular fa-copy"></i>
+          <span>Salin</span>
+        </button>
+      </div>
+
+      <div class="flex justify-end gap-2 pt-2 border-t-2 border-[#2D3748]/10">
+        <a id="shareModalOpenBtn" href="#" target="_blank" rel="noopener noreferrer" class="cartoon-btn bg-white text-[#2D3748] px-4 py-2 rounded-xl text-xs font-bold flex items-center gap-1.5">
+          <span>Buka di Tab Baharu</span>
+          <i class="fa-solid fa-arrow-up-right-from-square"></i>
+        </a>
+        <button onclick="closeShareModal()" class="cartoon-btn bg-[#2D3748] text-white px-4 py-2 rounded-xl text-xs font-bold">
+          Tutup
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal Tambah Site Baharu -->
+  <div id="addModal" class="hidden fixed inset-0 bg-slate-900/50 backdrop-blur-sm z-50 flex items-center justify-center p-4">
+    <div class="cartoon-card bg-[#FDFBF0] rounded-3xl w-full max-w-lg p-6 relative max-h-[90vh] overflow-y-auto">
+      <button onclick="closeAddModal()" class="absolute top-4 right-4 w-8 h-8 rounded-full bg-white border-2 border-[#2D3748] flex items-center justify-center text-sm font-bold hover:bg-[#FFD6E0]">
+        <i class="fa-solid fa-xmark"></i>
+      </button>
+      <h3 class="text-xl font-bold text-[#2D3748] mb-1 flex items-center gap-2">
+        <i class="fa-solid fa-circle-plus text-emerald-600"></i>
+        <span>Tambah Kotak Site Baharu</span>
+      </h3>
+      <p class="text-xs font-semibold text-slate-600 mb-4">Satu kotak boleh mengandungi banyak butang/pautan.</p>
+
+      <form id="addSiteForm" onsubmit="handleAddSite(event)" class="space-y-3.5">
+        <div>
+          <label class="block text-xs font-extrabold text-slate-700 mb-1">Kategori</label>
+          <select id="newKategori" required class="w-full px-3.5 py-2.5 rounded-xl bg-white border-2 border-[#2D3748] text-sm font-bold focus:outline-none focus:ring-4 focus:ring-[#FFF1B8]">
+            <option value="Sharing Notes">Sharing Notes</option>
+            <option value="Sharing Latihan">Sharing Latihan</option>
+            <option value="Calculator/Simulator">Calculator/Simulator</option>
+            <option value="Lain-lain">Lain-lain</option>
+          </select>
+        </div>
+        <div>
+          <label class="block text-xs font-extrabold text-slate-700 mb-1">Tajuk Kotak / Site</label>
+          <input type="text" id="newTajuk" required placeholder="Contoh: Koleksi Nota Fizik Tingkatan 4" class="w-full px-3.5 py-2.5 rounded-xl bg-white border-2 border-[#2D3748] text-sm font-bold focus:outline-none focus:ring-4 focus:ring-[#FFF1B8]">
+        </div>
+        <div>
+          <label class="block text-xs font-extrabold text-slate-700 mb-1">Penerangan Ringkas</label>
+          <textarea id="newPenerangan" rows="2" placeholder="Terangkan kegunaan koleksi ini..." class="w-full px-3.5 py-2.5 rounded-xl bg-white border-2 border-[#2D3748] text-sm font-bold focus:outline-none focus:ring-4 focus:ring-[#FFF1B8]"></textarea>
+        </div>
+
+        <!-- Senarai Dinamik Pautan (Boleh tambah banyak butang) -->
+        <div class="pt-2 border-t-2 border-[#2D3748]/10">
+          <div class="flex items-center justify-between mb-2">
+            <label class="text-xs font-extrabold text-slate-700">Senarai Butang Pautan (Links)</label>
+            <button type="button" onclick="addLinkRow()" class="cartoon-btn bg-[#DCD6F7] text-[#2D3748] px-2.5 py-1 rounded-lg text-[11px] font-bold flex items-center gap-1 cursor-pointer">
+              <i class="fa-solid fa-plus"></i>
+              <span>Tambah Pautan</span>
+            </button>
+          </div>
+          <div id="linkRowsContainer" class="space-y-2.5"></div>
+        </div>
+
+        <div class="flex justify-end gap-2 pt-3">
+          <button type="button" onclick="closeAddModal()" class="cartoon-btn bg-white text-[#2D3748] px-4 py-2 rounded-xl text-sm font-bold">
+            Batal
+          </button>
+          <button type="submit" class="cartoon-btn bg-[#C9F0D3] text-[#2D3748] px-5 py-2 rounded-xl text-sm font-bold flex items-center gap-1.5">
+            <i class="fa-solid fa-floppy-disk"></i>
+            <span>Simpan</span>
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Notifikasi Toast -->
+  <div id="toast" role="status" aria-live="polite" class="fixed bottom-5 right-5 bg-[#2D3748] text-white px-5 py-3 rounded-2xl border-2 border-white shadow-xl flex items-center gap-2.5 transform translate-y-24 opacity-0 pointer-events-none transition-all duration-300 z-50 text-sm font-bold">
+    <i class="fa-solid fa-circle-check text-[#C9F0D3] text-base"></i>
+    <span id="toastText">Pautan berjaya disalin!</span>
+  </div>
+
+  <script>
+    const STORAGE_KEY = 'education_hub_sites_v2';
+
+    // Klasifikasi utama mengikut permintaan
+    const CATEGORIES = [
+      'Semua',
+      'Sharing Notes',
+      'Sharing Latihan',
+      'Calculator/Simulator',
+      'Lain-lain'
+    ];
+
+    // Data contoh awal dengan pelbagai butang pautan dalam satu kotak
+    const defaultSites = [
+      {
+        id: '1',
+        kategori: 'Sharing Notes',
+        tajuk: 'Koleksi Nota Matematik & Sains',
+        penerangan: 'Rujukan pantas nota padat, peta minda, dan rumus penting untuk ulang kaji.',
+        links: [
+          { label: 'Nota Matematik', url: 'https://sites.google.com/view/nota-matematik-contoh' },
+          { label: 'Nota Sains', url: 'https://sites.google.com/view/nota-sains-contoh' },
+          { label: 'Rumus Ringkas', url: 'https://sites.google.com/view/rumus-contoh' }
+        ]
+      },
+      {
+        id: '2',
+        kategori: 'Sharing Latihan',
+        tajuk: 'Bank Soalan & Kuiz Interaktif',
+        penerangan: 'Himpunan latihan bertopik serta kuiz pengukuhan untuk pelajar dan guru.',
+        links: [
+          { label: 'Set Latihan 1', url: 'https://sites.google.com/view/latihan-1-contoh' },
+          { label: 'Kuiz Pantas', url: 'https://sites.google.com/view/kuiz-pantas-contoh' }
+        ]
+      },
+      {
+        id: '3',
+        kategori: 'Calculator/Simulator',
+        tajuk: 'Simulator & Kalkulator STEM',
+        penerangan: 'Uji eksperimen sains, fizik, dan pengiraan formula secara digital.',
+        links: [
+          { label: 'Simulator Fizik', url: 'https://phet.colorado.edu/' },
+          { label: 'Kalkulator Sains', url: 'https://www.calculator.net/' }
+        ]
+      },
+      {
+        id: '4',
+        kategori: 'Lain-lain',
+        tajuk: 'Portal Rujukan & Pautan Pantas',
+        penerangan: 'Pelbagai pautan sokongan, jadual, dan bahan bantu mengajar tambahan.',
+        links: [
+          { label: 'Portal Utama', url: 'https://sites.google.com/view/portal-rujukan-contoh' },
+          { label: 'Jadual Waktu', url: 'https://sites.google.com/view/jadual-contoh' }
+        ]
+      }
+    ];
+
+    let allSites = [];
+    let currentCategory = 'Semua';
+    let toastTimer = null;
+
+    function loadSites() {
+      try {
+        const saved = localStorage.getItem(STORAGE_KEY);
+        if (saved) {
+          const parsed = JSON.parse(saved);
+          if (Array.isArray(parsed) && parsed.length > 0) {
+            allSites = parsed;
+            return;
+          }
+        }
+      } catch (e) {
+        console.error('Gagal membaca localStorage:', e);
+      }
+      allSites = [...defaultSites];
+    }
+
+    function saveSites() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(allSites));
+      } catch (e) {
+        console.error('Gagal menyimpan ke localStorage:', e);
+      }
+    }
+
+    window.onload = function () {
+      loadSites();
+      renderTabs();
+      renderStats();
+      renderCards(allSites);
+    };
+
+    function toggleSidebar(show) {
+      const sidebar = document.getElementById('sidebar');
+      const overlay = document.getElementById('sidebarOverlay');
+      if (show) {
+        sidebar.classList.remove('-translate-x-full');
+        overlay.classList.remove('hidden');
+      } else {
+        sidebar.classList.add('-translate-x-full');
+        overlay.classList.add('hidden');
+      }
+    }
+
+    function getCategoryIcon(cat) {
+      switch (cat) {
+        case 'Sharing Notes': return 'fa-book-open';
+        case 'Sharing Latihan': return 'fa-pen-to-square';
+        case 'Calculator/Simulator': return 'fa-flask';
+        case 'Lain-lain': return 'fa-globe';
+        default: return 'fa-layer-group';
+      }
+    }
+
+    function renderTabs() {
+      const container = document.getElementById('categoryTabs');
+      container.innerHTML = '';
+
+      CATEGORIES.forEach(cat => {
+        const isActive = cat === currentCategory;
+        const count = cat === 'Semua'
+          ? allSites.length
+          : allSites.filter(s => s.kategori === cat).length;
+
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = isActive
+          ? 'w-full flex items-center justify-between gap-2 px-3.5 py-2.5 rounded-xl bg-white text-[#1E293B] font-extrabold text-sm shadow-sm transition cursor-pointer'
+          : 'w-full flex items-center justify-between gap-2 px-3.5 py-2.5 rounded-xl text-slate-300 hover:bg-white/10 hover:text-white font-bold text-sm transition cursor-pointer';
+
+        btn.innerHTML = `
+          <span class="flex items-center gap-3 truncate">
+            <i class="fa-solid ${getCategoryIcon(cat)} w-4 text-center ${isActive ? 'text-[#1E293B]' : 'text-[#C9F0D3]'}"></i>
+            <span class="truncate">${escapeHtml(cat)}</span>
+          </span>
+          <span class="px-2 py-0.5 rounded-full text-[11px] font-extrabold ${isActive ? 'bg-[#1E293B] text-white' : 'bg-white/10 text-slate-300'}">${count}</span>
+        `;
+        btn.onclick = () => {
+          setCategory(cat);
+          toggleSidebar(false);
+        };
+        container.appendChild(btn);
+      });
+    }
+
+    function renderStats() {
+      const statsGrid = document.getElementById('statsGrid');
+      const items = [
+        { label: 'Sharing Notes', bg: 'bg-[#FFD6E0]', icon: 'fa-book-open' },
+        { label: 'Sharing Latihan', bg: 'bg-[#FFF1B8]', icon: 'fa-pen-to-square' },
+        { label: 'Calculator/Simulator', bg: 'bg-[#C9F0D3]', icon: 'fa-flask' },
+        { label: 'Lain-lain', bg: 'bg-[#DCD6F7]', icon: 'fa-globe' }
+      ];
+
+      statsGrid.innerHTML = items.map(it => {
+        const count = allSites.filter(s => s.kategori === it.label).length;
+        return `
+          <button onclick="setCategory('${it.label}')" class="cartoon-card ${it.bg} rounded-2xl p-3.5 sm:p-4 text-left flex items-center gap-3 cursor-pointer">
+            <div class="w-10 h-10 rounded-xl bg-white border-2 border-[#1E293B] flex items-center justify-center text-base text-[#1E293B] shrink-0">
+              <i class="fa-solid ${it.icon}"></i>
+            </div>
+            <div class="min-w-0">
+              <p class="text-[11px] font-extrabold text-slate-700 truncate">${it.label}</p>
+              <p class="text-xl font-bold text-[#1E293B] leading-tight">${count} <span class="text-xs font-bold text-slate-600">site</span></p>
+            </div>
+          </button>
+        `;
+      }).join('');
+    }
+
+    function setCategory(cat) {
+      currentCategory = cat;
+      document.getElementById('pageTitle').textContent = cat === 'Semua' ? 'Semua Koleksi Sites' : cat;
+      renderTabs();
+      filterCards();
+    }
+
+    function filterCards() {
+      const keyword = document.getElementById('searchInput').value.trim().toLowerCase();
+      const clearBtn = document.getElementById('clearSearchBtn');
+      clearBtn.classList.toggle('hidden', keyword.length === 0);
+
+      const filtered = allSites.filter(item => {
+        const matchCat = currentCategory === 'Semua' || item.kategori === currentCategory;
+        const matchLinks = (item.links || []).some(l => (l.label || '').toLowerCase().includes(keyword));
+        const matchSearch =
+          item.tajuk.toLowerCase().includes(keyword) ||
+          (item.penerangan || '').toLowerCase().includes(keyword) ||
+          item.kategori.toLowerCase().includes(keyword) ||
+          matchLinks;
+        return matchCat && matchSearch;
+      });
+
+      renderCards(filtered);
+    }
+
+    function clearSearch() {
+      document.getElementById('searchInput').value = '';
+      filterCards();
+    }
+
+    function resetFilters() {
+      document.getElementById('searchInput').value = '';
+      setCategory('Semua');
+    }
+
+    function getThemeByCategory(kategori) {
+      switch (kategori) {
+        case 'Sharing Notes':
+          return { bg: 'bg-[#FFD6E0]', icon: 'fa-book-open' };      // Pastel Blush Pink
+        case 'Sharing Latihan':
+          return { bg: 'bg-[#FFF1B8]', icon: 'fa-pen-to-square' };  // Pastel Butter Yellow
+        case 'Calculator/Simulator':
+          return { bg: 'bg-[#C9F0D3]', icon: 'fa-flask' };          // Pastel Mint Green
+        default:
+          return { bg: 'bg-[#DCD6F7]', icon: 'fa-globe' };          // Pastel Lavender Blue
+      }
+    }
+
+    function escapeHtml(str) {
+      const div = document.createElement('div');
+      div.textContent = str;
+      return div.innerHTML;
+    }
+
+    function renderCards(items) {
+      const grid = document.getElementById('cardsGrid');
+      const empty = document.getElementById('emptyState');
+      const count = document.getElementById('resultCount');
+
+      grid.innerHTML = '';
+      count.textContent = `Jumlah: ${items.length} daripada ${allSites.length} site`;
+
+      if (items.length === 0) {
+        grid.classList.add('hidden');
+        empty.classList.remove('hidden');
+        return;
+      }
+
+      empty.classList.add('hidden');
+      grid.classList.remove('hidden');
+
+      items.forEach(item => {
+        const theme = getThemeByCategory(item.kategori);
+        const links = item.links && item.links.length > 0
+          ? item.links
+          : (item.url ? [{ label: 'Buka Pautan', url: item.url }] : []);
+
+        const linksHtml = links.map((lnk, idx) => `
+          <div class="flex items-center gap-1.5">
+            <a
+              href="${escapeHtml(lnk.url)}"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="cartoon-btn flex-1 bg-white text-[#2D3748] hover:bg-[#2D3748] hover:text-white text-xs sm:text-sm font-bold py-2 px-3 rounded-xl flex items-center justify-between gap-2 min-w-0"
+            >
+              <span class="truncate">${escapeHtml(lnk.label || 'Buka')}</span>
+              <i class="fa-solid fa-arrow-up-right-from-square text-[11px] shrink-0"></i>
+            </a>
+            <button
+              type="button"
+              onclick="openShareModal('${item.id}', ${idx})"
+              title="Papar & salin pautan ini"
+              class="cartoon-btn bg-[#2D3748] text-white text-xs font-bold py-2 px-3 rounded-xl flex items-center justify-center gap-1 shrink-0 cursor-pointer"
+            >
+              <i class="fa-solid fa-link text-[11px]"></i>
+              <span class="hidden sm:inline">Link</span>
+            </button>
+          </div>
+        `).join('');
+
+        const card = document.createElement('article');
+        card.className = `cartoon-card rounded-3xl p-5 flex flex-col justify-between ${theme.bg}`;
+
+        card.innerHTML = `
+          <div>
+            <div class="flex items-start justify-between gap-2 mb-3">
+              <div class="w-11 h-11 rounded-2xl bg-white border-2 border-[#2D3748] flex items-center justify-center text-lg text-[#2D3748] shrink-0">
+                <i class="fa-solid ${theme.icon}"></i>
+              </div>
+              <div class="flex items-center gap-1.5">
+                <span class="px-2.5 py-1 rounded-full text-[11px] font-extrabold bg-white/90 border-2 border-[#2D3748] text-[#2D3748]">
+                  ${escapeHtml(item.kategori)}
+                </span>
+                <button
+                  type="button"
+                  onclick="deleteSite('${item.id}')"
+                  title="Padam kotak ini"
+                  class="w-7 h-7 rounded-full bg-white/70 hover:bg-rose-200 border-2 border-[#2D3748] flex items-center justify-center text-xs text-slate-700 cursor-pointer"
+                >
+                  <i class="fa-solid fa-trash-can"></i>
+                </button>
+              </div>
+            </div>
+            <h3 class="text-lg font-bold text-[#2D3748] mb-1.5 leading-snug">${escapeHtml(item.tajuk)}</h3>
+            <p class="text-sm font-semibold text-slate-700 leading-relaxed mb-4">
+              ${escapeHtml(item.penerangan || 'Klik mana-mana butang di bawah untuk membuka atau menyalin pautan.')}
+            </p>
+          </div>
+
+          <div class="space-y-2 pt-3 border-t-2 border-[#2D3748]/15">
+            ${linksHtml}
+          </div>
+        `;
+        grid.appendChild(card);
+      });
+    }
+
+    // Modal Papar & Salin Link
+    function openShareModal(id, linkIndex = 0) {
+      const item = allSites.find(s => s.id === id);
+      if (!item) return;
+
+      const links = item.links && item.links.length > 0
+        ? item.links
+        : (item.url ? [{ label: 'Buka Pautan', url: item.url }] : []);
+      const targetLink = links[linkIndex] || links[0];
+      if (!targetLink) return;
+
+      document.getElementById('shareModalCat').textContent = `${item.kategori} • ${targetLink.label}`;
+      document.getElementById('shareModalTitle').textContent = item.tajuk;
+      document.getElementById('shareLinkInput').value = targetLink.url;
+      document.getElementById('shareModalOpenBtn').href = targetLink.url;
+      document.getElementById('shareModal').classList.remove('hidden');
+    }
+
+    function closeShareModal() {
+      document.getElementById('shareModal').classList.add('hidden');
+    }
+
+    function copyFromModal() {
+      const url = document.getElementById('shareLinkInput').value;
+      copyText(url);
+    }
+
+    function copyText(text) {
+      const textArea = document.createElement('textarea');
+      textArea.value = text;
+      textArea.style.position = 'fixed';
+      textArea.style.left = '-9999px';
+      document.body.appendChild(textArea);
+      textArea.focus();
+      textArea.select();
+      try {
+        document.execCommand('copy');
+        showToast('Pautan berjaya disalin!');
+      } catch (err) {
+        showToast('Gagal menyalin pautan.', true);
+      }
+      document.body.removeChild(textArea);
+    }
+
+    // Modal Tambah Site
+    function openAddModal() {
+      document.getElementById('addSiteForm').reset();
+      const container = document.getElementById('linkRowsContainer');
+      container.innerHTML = '';
+      addLinkRow('', '');
+      document.getElementById('addModal').classList.remove('hidden');
+    }
+
+    function addLinkRow(label = '', url = '') {
+      const container = document.getElementById('linkRowsContainer');
+      const row = document.createElement('div');
+      row.className = 'link-row flex flex-col sm:flex-row gap-2 items-stretch sm:items-center bg-white/70 p-2 rounded-xl border-2 border-[#2D3748]/15';
+      row.innerHTML = `
+        <input type="text" placeholder="Nama butang (cth: Nota Bab 1)" value="${escapeHtml(label)}" required class="link-label sm:w-2/5 px-3 py-2 rounded-lg bg-white border-2 border-[#2D3748] text-xs font-bold focus:outline-none focus:ring-2 focus:ring-[#FFF1B8]">
+        <input type="url" placeholder="https://sites.google.com/..." value="${escapeHtml(url)}" required class="link-url flex-1 px-3 py-2 rounded-lg bg-white border-2 border-[#2D3748] text-xs font-bold focus:outline-none focus:ring-2 focus:ring-[#FFF1B8]">
+        <button type="button" onclick="removeLinkRow(this)" title="Buang pautan" class="w-8 h-8 self-end sm:self-auto rounded-lg bg-rose-100 hover:bg-rose-200 border-2 border-[#2D3748] text-xs flex items-center justify-center shrink-0 cursor-pointer">
+          <i class="fa-solid fa-xmark"></i>
+        </button>
+      `;
+      container.appendChild(row);
+    }
+
+    function removeLinkRow(btn) {
+      const container = document.getElementById('linkRowsContainer');
+      if (container.children.length > 1) {
+        btn.closest('.link-row').remove();
+      } else {
+        showToast('Sekurang-kurangnya satu pautan diperlukan.', true);
+      }
+    }
+
+    function closeAddModal() {
+      document.getElementById('addModal').classList.add('hidden');
+    }
+
+    function handleAddSite(e) {
+      e.preventDefault();
+      const rows = Array.from(document.querySelectorAll('#linkRowsContainer .link-row'));
+      const links = rows
+        .map(row => ({
+          label: row.querySelector('.link-label').value.trim(),
+          url: row.querySelector('.link-url').value.trim()
+        }))
+        .filter(l => l.label && l.url);
+
+      if (links.length === 0) {
+        showToast('Sila masukkan sekurang-kurangnya satu pautan.', true);
+        return;
+      }
+
+      const newSite = {
+        id: String(Date.now()),
+        kategori: document.getElementById('newKategori').value,
+        tajuk: document.getElementById('newTajuk').value.trim(),
+        penerangan: document.getElementById('newPenerangan').value.trim(),
+        links
+      };
+      allSites.unshift(newSite);
+      saveSites();
+      closeAddModal();
+      renderTabs();
+      renderStats();
+      filterCards();
+      showToast('Kotak site baharu berjaya ditambah!');
+    }
+
+    function deleteSite(id) {
+      allSites = allSites.filter(s => s.id !== id);
+      saveSites();
+      renderTabs();
+      renderStats();
+      filterCards();
+      showToast('Site telah dipadam.');
+    }
+
+    function showToast(msg, isError = false) {
+      const toast = document.getElementById('toast');
+      document.getElementById('toastText').textContent = msg;
+      const icon = toast.querySelector('i');
+      icon.className = isError
+        ? 'fa-solid fa-circle-exclamation text-rose-400 text-base'
+        : 'fa-solid fa-circle-check text-[#C9F0D3] text-base';
+
+      toast.classList.remove('translate-y-24', 'opacity-0');
+      if (toastTimer) clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => {
+        toast.classList.add('translate-y-24', 'opacity-0');
+      }, 2200);
+    }
+
+    // Lapisan Keselamatan Asas & Hak Cipta
+    document.addEventListener('contextmenu', function (e) {
+      if (e.target.tagName === 'INPUT' || e.target.tagName === 'TEXTAREA') return;
+      e.preventDefault();
+      showToast('Hak cipta terpelihara @2026 MOHD SAIFUL PAHRUDIN', true);
+    });
+
+    document.addEventListener('keydown', function (e) {
+      const key = e.key.toLowerCase();
+      // Sekat F12, Ctrl+Shift+I/J/C, Ctrl+U (View Source), dan Ctrl+S (Save)
+      if (
+        e.key === 'F12' ||
+        (e.ctrlKey && e.shiftKey && ['i', 'j', 'c'].includes(key)) ||
+        (e.ctrlKey && ['u', 's'].includes(key)) ||
+        (e.metaKey && e.altKey && ['i', 'j', 'c'].includes(key))
+      ) {
+        e.preventDefault();
+        showToast('Akses kod sumber dihadkan. @2026 MOHD SAIFUL PAHRUDIN', true);
+      }
+    });
+
+    // Notis amaran hak cipta di konsol pelayar
+    console.log(
+      '%cAMARAN HAK CIPTA © 2026 MOHD SAIFUL PAHRUDIN',
+      'color: #fff; background: #1E293B; font-size: 16px; font-weight: bold; padding: 8px 12px; border-radius: 6px;'
+    );
+    console.log('Dashboard ini adalah hak milik persendirian. Sebarang penyalinan kod atau idea tanpa kebenaran adalah dilarang.');
+  </script>
+</body>
+</html>
